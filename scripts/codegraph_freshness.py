@@ -48,6 +48,15 @@ PENDING_KINDS = ("added", "modified", "removed")
 WORKTREE_TIMEOUT = 5
 
 
+# The main checkout does not sync itself: the user-level hook does (rules/codegraph.md).
+MAIN_REMEDY = (
+    "the user-level CodeGraph hook syncs the index on the next prompt; if it still "
+    "reports stale, the lead session runs `codegraph index {repo}` (agents report it)"
+)
+
+# Indexing a repository is the owner's decision (rules/codegraph.md); agents report, never init.
+INIT_REMEDY = "indexing is the owner's decision: report it, do not run `codegraph init`"
+
 # In a linked worktree the index describes main, so neither `codegraph sync` nor
 # `codegraph init .` is a remedy there (rule 3); the report must not tell an agent to run them.
 READ_ONLY_REMEDY = (
@@ -72,7 +81,7 @@ def evaluate(status, repo=REPO, main_checkout=True):
         detail = ", ".join(f"{pending.get(k) or 0} {k}" for k in PENDING_KINDS)
         violations.append(
             f"CG-02 codegraph reports {total} uningested change(s) ({detail}) - "
-            + ("run `codegraph sync`" if main_checkout else READ_ONLY_REMEDY)
+            + (MAIN_REMEDY.format(repo=repo) if main_checkout else READ_ONLY_REMEDY)
         )
 
     if status.get("worktreeMismatch"):
@@ -96,7 +105,7 @@ def evaluate(status, repo=REPO, main_checkout=True):
         violations.append(
             f"CG-03 the index describes {str(indexed)!r}, not {str(repo)!r} - "
             + (
-                "run `codegraph init .` in this worktree"
+                INIT_REMEDY
                 if main_checkout
                 else READ_ONLY_REMEDY
             )

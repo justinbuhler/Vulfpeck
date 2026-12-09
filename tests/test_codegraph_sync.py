@@ -58,10 +58,10 @@ check(
     str(cg.evaluate(_CG03, ROOT, main_checkout=False)),
 )
 check(
-    "in the main checkout the remedies are unchanged",
-    cg.evaluate(_CG02, ROOT)[0].endswith("- run `codegraph sync`")
+    "in the main checkout the remedies follow the CodeGraph rules",
+    cg.evaluate(_CG02, ROOT)[0].endswith(f"runs `codegraph index {ROOT}` (agents report it)")
     and cg.evaluate(_CG03, ROOT)[0].endswith(
-        "- run `codegraph init .` in this worktree"
+        "- indexing is the owner's decision: report it, do not run `codegraph init`"
     ),
 )
 
@@ -86,14 +86,14 @@ def _report_as(main_checkout):
 _wt = _report_as(False)
 check(
     "the --report output in a worktree never tells an agent to run codegraph sync or init",
-    "run `codegraph sync`" not in _wt
+    "codegraph sync" not in _wt and "codegraph index" not in _wt
     and "codegraph init" not in _wt
     and "read-only in a worktree" in _wt,
     _wt,
 )
 check(
     "the --report output in the main checkout still says to sync",
-    "run `codegraph sync`" in _report_as(True),
+    "`codegraph index " in _report_as(True),
 )
 
 print("\nsettings.json wiring (literal expectations)")
