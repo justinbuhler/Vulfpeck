@@ -15,7 +15,6 @@ Vulfpeck has no application code: the repository is the harness (hooks, gate, la
 uv sync
 git config core.hooksPath .githooks
 codegraph explore "<question or symbol>"
-codegraph sync
 uv run python3 scripts/codegraph_freshness.py
 ./scripts/gate.sh
 ./scripts/run.sh --tests

@@ -2,7 +2,7 @@
 
 Status: proposed
 Date: 2026-10-22
-Components: scripts/land.sh, scripts/worktree_status.sh, .githooks/pre-merge-commit, .githooks/post-merge, .claude/skills/land/SKILL.md, .claude/hooks/verify_commit_landed.py
+Components: scripts/land.sh, scripts/worktree_status.sh, .githooks/pre-merge-commit, .claude/skills/land/SKILL.md, .claude/hooks/verify_commit_landed.py
 
 ## Context
 
