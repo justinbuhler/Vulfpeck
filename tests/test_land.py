@@ -564,7 +564,7 @@ d14 = repo()
 (d14 / "fn" / "tracked.json").write_text("committed\n")
 (d14 / "harness.toml").write_text(COPY_CONFIG)
 (d14 / ".gitignore").write_text(
-    "fn/generated.json\nfn/generated\u2013v1.1.json\nfn/unlisted.json\n.omc/\n"
+    "fn/generated.json\nfn/generated\u2013v1.1.json\nfn/unlisted.json\n.session/\n"
 )
 git(d14, "add", "-A")
 git(d14, "commit", "-qm", "tracked sources")
@@ -573,8 +573,8 @@ git(d14, "commit", "-qm", "tracked sources")
 (d14 / "fn" / "sources" / "deep" / "tracked.txt").write_text("deep untracked\n")
 (d14 / "fn" / "generated.json").write_text("generated input\n")
 (d14 / "fn" / "unlisted.json").write_text("not listed\n")
-(d14 / ".omc").mkdir()
-(d14 / ".omc" / "state.json").write_text("live session state\n")
+(d14 / ".session").mkdir()
+(d14 / ".session" / "state.json").write_text("live session state\n")
 # An en dash in an ignored input: git quotes such a path unless the lister
 # asks otherwise, and the quoted literal names no file.
 (d14 / "fn" / "generated\u2013v1.1.json").write_text("non-ascii input\n")
@@ -624,7 +624,7 @@ check(
     "an unlisted ignored file is NOT copied",
     not (lwt14 / "fn" / "unlisted.json").exists(),
 )
-check("another session's live state is NOT copied", not (lwt14 / ".omc").exists())
+check("another session's live state is NOT copied", not (lwt14 / ".session").exists())
 check(
     "a listed path the candidate tracks is reported and not copied",
     "tracked input excluded: fn/tracked.json" in r14.stderr,

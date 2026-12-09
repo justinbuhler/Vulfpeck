@@ -151,14 +151,6 @@ timeout = 30
 command = "out=$(cd \"${CLAUDE_PROJECT_DIR}\" && uv run python3 scripts/codegraph_freshness.py) || printf \"%s\\n\" \"$out\""
 
 [[hook]]
-name = "codegraph_freshness_SessionStart"
-event = "SessionStart"
-matcher = "startup"
-kind = "advisory"
-timeout = 120
-command = "cd \"${CLAUDE_PROJECT_DIR}\" && uv run python3 scripts/codegraph_freshness.py --sync-if-stale || true"
-
-[[hook]]
 name = "harness_doctor_SessionStart"
 event = "SessionStart"
 matcher = "startup"

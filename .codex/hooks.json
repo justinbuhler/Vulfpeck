@@ -115,11 +115,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$(git rev-parse --show-toplevel)/scripts/hook_adapter.py\" --timeout 120 --runtime codex --event SessionStart -- 'cd \"${CLAUDE_PROJECT_DIR}\" && uv run python3 scripts/codegraph_freshness.py --sync-if-stale || true' || true",
-            "timeout": 120
-          },
-          {
-            "type": "command",
             "command": "python3 \"$(git rev-parse --show-toplevel)/scripts/hook_adapter.py\" --timeout 15 --runtime codex --event SessionStart -- 'python3 \"${CLAUDE_PROJECT_DIR}/scripts/harness_doctor.py\" || true' || true",
             "timeout": 15
           }
