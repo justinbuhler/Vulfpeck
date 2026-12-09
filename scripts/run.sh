@@ -12,7 +12,7 @@
 
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1     # repository root
-mkdir -p .omc
+mkdir -p tmp/lock
 if [ "${HARNESS_REPOSITORY_LOCKED:-0}" != "1" ]; then
   # No system ships both: flock is util-linux, lockf is BSD/macOS.
   if command -v flock >/dev/null; then LOCK="flock"
@@ -20,7 +20,7 @@ if [ "${HARNESS_REPOSITORY_LOCKED:-0}" != "1" ]; then
   else echo "flock or lockf is required to serialise repository verification"; exit 1
   fi
   # shellcheck disable=SC2086  # deliberate: LOCK carries lockf's -k as a word
-  exec $LOCK .omc/repository-verification.lock \
+  exec $LOCK tmp/lock/repository-verification.lock \
     env HARNESS_REPOSITORY_LOCKED=1 "$0" "$@"
 fi
 

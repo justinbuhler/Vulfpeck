@@ -50,8 +50,8 @@ for _kind in cg.PENDING_KINDS:
     _stale = cg.evaluate(dict(FRESH, pendingChanges=dict(CLEAN, **{_kind: 1})))
     check(f"CG-02 fires on one {_kind} file", markers(_stale) == ["CG-02"], str(_stale))
     check(
-        f"CG-02 names `codegraph sync` as the remedy for a {_kind} file",
-        _stale and "codegraph sync" in _stale[0],
+        f"CG-02 names `codegraph index` as the remedy for a {_kind} file",
+        _stale and "`codegraph index " in _stale[0] and "codegraph sync" not in _stale[0],
         str(_stale),
     )
 
@@ -295,7 +295,7 @@ else:
     check(
         "the live codegraph index is fresh",
         _violations == [],
-        "\n          ".join(_violations) + "\n          run `codegraph sync`",
+        "\n          ".join(_violations) + "\n          run `codegraph index <repo>`",
     )
 
 print(f"\n  {len(PASS)} passed, {len(FAIL)} failed")
